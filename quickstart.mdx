@@ -1,0 +1,157 @@
+---
+title: Getting Started with Петр Дудников
+description: Set up your account and create your first documentation space in just a few minutes to begin organizing your projects.
+---
+
+## Prerequisites
+
+Before you begin, ensure you have the following:
+
+<Callout kind="info">
+
+- A modern web browser like Chrome, Firefox, or Safari
+- An email address for account verification
+- Optional: Node.js `{>=18}` installed for CLI usage
+
+</Callout>
+
+Review the [system requirements](https://docs.example.com/requirements) if you plan advanced integrations.
+
+## Sign Up for an Account
+
+Create your Петр Дудников account in under 2 minutes.
+
+<Steps>
+  <Step title="Visit the Dashboard" icon="globe">
+    Navigate to `https://dashboard.example.com` and click **Sign Up**.
+  </Step>
+  <Step title="Enter Your Details" icon="user">
+    Provide your email, name, and a strong password. Accept the terms.
+  </Step>
+  <Step title="Verify Email" icon="mail">
+    Check your inbox for a verification link from `noreply@petrdudnikov.com` and click it.
+  </Step>
+  <Step title="Complete Onboarding" icon="check-circle">
+    Set your workspace name and preferences. You're now ready!
+  </Step>
+</Steps>
+
+## Create Your First Documentation Space
+
+Organize projects with dedicated spaces.
+
+<Steps>
+  <Step title="New Space" icon="plus">
+    From the dashboard, select **New Space** and name it `My Project Docs`.
+  </Step>
+  <Step title="Configure Settings" icon="settings">
+    Choose visibility (`public` or `private`) and add a description.
+  </Step>
+  <Step title="Save and Access" icon="save">
+    Click **Create**. Your space opens at `https://dashboard.example.com/spaces/my-project-docs`.
+  </Step>
+</Steps>
+
+## Upload Initial Content
+
+Add your first files using the web UI, CLI, or API.
+
+<Tabs>
+  <Tab title="Web UI" icon="upload">
+    Drag and drop MDX, Markdown, or image files into the space editor.
+
+    <Image
+      src="https://example.com/upload-ui.png"
+      alt="Web upload interface"
+      width="800"
+      height="400"
+    />
+  </Tab>
+  <Tab title="CLI" icon="terminal">
+    Install the CLI and push content.
+
+    <CodeGroup tabs="npm,yarn,pnpm">
+      ````bash
+      npm install -g @petrdudnikov/cli
+      ````
+      ````bash
+      yarn global add @petrdudnikov/cli
+      ````
+      ````bash
+      pnpm add -g @petrdudnikov/cli
+      ````
+    </CodeGroup>
+
+    Initialize and upload:
+
+    ````bash
+    pd-cli init my-project-docs
+    # Edit files locally
+    pd-cli push
+    ````
+  </Tab>
+  <Tab title="API" icon="api">
+    Use the Spaces API endpoint.
+
+    <ParamField path="spaceId" param-type="string" required="true">
+      Your space identifier, e.g., `my-project-docs`.
+    </ParamField>
+
+    <ParamField header="Authorization" param-type="string" required="true">
+      Bearer `YOUR_API_KEY`.
+    </ParamField>
+
+    <Request tabs="cURL,JavaScript">
+      ````bash
+      curl -X POST https://api.example.com/v1/spaces/{spaceId}/upload \
+        -H "Authorization: Bearer YOUR_API_KEY" \
+        -F "file=@README.mdx"
+      ````
+      ````javascript
+      const formData = new FormData();
+      formData.append('file', fileInput.files[0]);
+      await fetch(`https://api.example.com/v1/spaces/${spaceId}/upload`, {
+        method: 'POST',
+        headers: { 'Authorization': `Bearer ${YOUR_API_KEY}` },
+        body: formData
+      });
+      ````
+    </Request>
+  </Tab>
+</Tabs>
+
+<Callout kind="tip">
+
+Pro tip: Start with a `quickstart.mdx` file to outline your project structure.
+
+</Callout>
+
+## Basic Interface Tour
+
+Familiarize yourself with key areas.
+
+<Columns cols={3}>
+  <Card title="Navigation Sidebar" icon="menu" href="#sidebar">
+    Access spaces, settings, and integrations.
+  </Card>
+  <Card title="Editor Workspace" icon="edit-3" href="#editor">
+    Real-time MDX editing with live preview.
+  </Card>
+  <Card title="Preview Panel" icon="eye" href="#preview">
+    Side-by-side rendering of your docs.
+  </Card>
+</Columns>
+
+<Expandable title="Advanced Navigation Tips" default-open="false">
+
+Use keyboard shortcuts: `<kbd>Ctrl</kbd>+<kbd>P</kbd>` for quick search, `<kbd>Cmd</kbd>+<kbd>K</kbd>` for commands.
+
+</Expandable>
+
+## Next Steps
+
+<Callout kind="success">
+
+Congratulations! You've set up Петр Дудников. Explore [authentication](/authentication) for team access or [advanced configuration](/configuration) for custom themes.
+
+</Callout>

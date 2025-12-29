@@ -1,0 +1,127 @@
+---
+title: Core Features of Петр Дудников
+description: Explore the essential tools and capabilities for effectively managing and collaborating on your documentation projects.
+---
+
+## Overview
+
+Петр Дудников provides powerful features to streamline your documentation workflow. You organize documents into intuitive hierarchies, edit with rich formatting tools, track changes via version control, and access content through robust search and export options. These core capabilities enable teams to collaborate efficiently and maintain high-quality docs.
+
+<Columns cols={3}>
+  <Card title="Organization" icon="folder" href="#document-organization">
+    Build nested structures for complex projects.
+  </Card>
+  <Card title="Editing Tools" icon="edit-3" href="#editing-tools">
+    Format content with Markdown and components.
+  </Card>
+  <Card title="Version Control" icon="git-branch" href="#version-control">
+    Track changes and revert as needed.
+  </Card>
+  <Card title="Search & Export" icon="search" href="#search-export">
+    Find and share docs quickly.
+  </Card>
+</Columns>
+
+<Callout kind="tip">
+  Start by creating a new workspace to group related documents.
+</Callout>
+
+## Document Organization and Hierarchy
+
+You structure your documentation using folders and pages, creating a clear hierarchy. Nest pages deeply for technical docs or keep flat for simple guides. Drag and drop to reorder, and use breadcrumbs for navigation.
+
+```mermaid
+graph TD
+    A[Workspace] --> B[Docs]
+    A --> C[API]
+    B --> D[Introduction]
+    B --> E[Quickstart]
+    C --> F[Endpoints]
+    C --> G[Auth]
+```
+
+<Steps>
+  <Step title="Create Folder" icon="folder-plus">
+    Click the `+` button and select `Folder`.
+  </Step>
+  <Step title="Add Page" icon="file-plus">
+    Inside a folder, create a new MDX page.
+  </Step>
+  <Step title="Reorder" icon="move">
+    Drag pages to adjust the hierarchy.
+  </Step>
+</Steps>
+
+## Editing and Formatting Tools
+
+Edit pages with a live Markdown editor supporting syntax highlighting, previews, and MDX components. Insert images, code blocks, and custom JSX elements seamlessly.
+
+<Tabs>
+  <Tab title="Basic Formatting" icon="edit">
+    Use standard Markdown:
+
+````markdown
+**Bold text** and _italic_ work inline.
+
+# Heading 1
+## Heading 2
+````
+  </Tab>
+  <Tab title="Code Blocks" icon="code">
+    Highlight languages automatically:
+
+````markdown
+```javascript
+console.log('Hello, Петр Дудников!');
+```
+````
+  </Tab>
+</Tabs>
+
+<Callout kind="info">
+  Preview changes in real-time to ensure formatting renders correctly.
+</Callout>
+
+## Version Control Basics
+
+Петр Дудников integrates Git-like version control. Commit changes, view history, and revert to previous versions. Branch for experiments without risking main docs.
+
+<CodeGroup tabs="CLI,UI">
+```bash
+# Commit changes
+git add .
+git commit -m "Update features page"
+
+# View history
+git log --oneline
+```
+```typescript
+// Programmatic example
+const docs = require('petr-dudnikov-sdk');
+await docs.commit('features.mdx', 'Added export details');
+await docs.history('features.mdx');
+```
+</CodeGroup>
+
+## Search and Export Functionalities
+
+Search across all docs with full-text indexing. Filter by tags or folders. Export to PDF, HTML, or Markdown for sharing.
+
+<Tabs>
+  <Tab title="Search" icon="search">
+    Type keywords like `hierarchy` to find matching pages instantly.
+  </Tab>
+  <Tab title="Export" icon="download">
+    Select pages and choose format:
+
+    | Format | Use Case              |
+    |--------|-----------------------|
+    | PDF    | Printable handbooks   |
+    | HTML   | Web deployment        |
+    | MD     | GitHub repos          |
+  </Tab>
+</Tabs>
+
+<Expandable title="Advanced Export Options" default-open="false">
+  Customize exports with themes matching your brand color `#3B82F6`.
+</Expandable>

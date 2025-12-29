@@ -1,0 +1,100 @@
+---
+title: Welcome to Петр Дудников
+description: Discover the overview of Петр Дудников, a documentation management platform designed to organize and streamline your project documentation.
+---
+
+## Overview
+
+Петр Дудников provides a centralized space to create, organize, and manage your project documentation. You build comprehensive docs sites using MDX, with support for interactive components, custom themes, and seamless collaboration. Streamline your workflow by turning scattered notes into professional documentation portals that scale with your projects.
+
+This platform handles everything from simple READMEs to full API references, ensuring your team stays aligned with up-to-date information.
+
+## Key Features
+
+Explore the core capabilities that make Петр Дудников your go-to documentation solution.
+
+<Columns cols={3}>
+  <Card title="Interactive Components" icon="components" href="/docs/components">
+    Embed `<Steps>`, `<Tabs>`, `<Callout>`, and more directly in your MDX for engaging docs.
+  </Card>
+  <Card title="Version Control" icon="git-branch" href="/docs/versioning">
+    Track changes, preview updates, and roll back with integrated Git workflows.
+  </Card>
+  <Card title="Custom Branding" icon="palette" href="/docs/themes">
+    Apply your brand color (`#3B82F6`) and logos across all pages.
+  </Card>
+  <Card title="Search & Navigation" icon="search" href="/docs/search">
+    Full-text search and dynamic sidebars keep users oriented.
+  </Card>
+</Columns>
+
+## Quick Start
+
+Get up and running in minutes.
+
+<Steps>
+  <Step title="Create Account" icon="user-plus">
+    Sign up at `https://dashboard.example.com/register` with your email.
+  </Step>
+  <Step title="New Space" icon="plus">
+    Click "New Documentation Space" and name it "My Project".
+  </Step>
+  <Step title="Add Page" icon="file-plus">
+    Create your first page using the MDX editor.
+  </Step>
+  <Step title="Publish" icon="globe">
+    Hit publish to generate your live docs site.
+  </Step>
+</Steps>
+
+<CodeGroup tabs="JavaScript,Python">
+  ```javascript
+  // Fetch your docs API
+  const response = await fetch('https://api.example.com/docs/spaces', {
+    headers: { Authorization: `Bearer ${YOUR_API_KEY}` }
+  });
+  const spaces = await response.json();
+  console.log(spaces);
+  ```
+  ```python
+  # List your documentation spaces
+  import requests
+  response = requests.get(
+      'https://api.example.com/docs/spaces',
+      headers={'Authorization': f'Bearer {YOUR_API_KEY}'}
+  )
+  spaces = response.json()
+  print(spaces)
+  ```
+</CodeGroup>
+
+## Quick Navigation
+
+Jump to essential sections based on your needs.
+
+<Tabs>
+  <Tab title="Beginners" icon="book-open">
+    Start with [Quickstart](/quickstart) for setup, then explore [Authentication](/authentication).
+  </Tab>
+  <Tab title="Developers" icon="code">
+    Dive into [API Reference](/api) and [Configuration](/configuration) for advanced integration.
+  </Tab>
+  <Tab title="Admins" icon="settings">
+    Manage users in [Admin Guide](/admin) and check [Changelog](/changelog).
+  </Tab>
+</Tabs>
+
+## Get Support
+
+<ExpandableGroup>
+  <Expandable title="Community & Resources" default-open="true">
+    Join our Discord or browse the [Help Center](/help-center). Search existing issues on GitHub.
+  </Expandable>
+  <Expandable title="Contact Support">
+    Email `support@example.com` or open a ticket via the dashboard.
+  </Expandable>
+</ExpandableGroup>
+
+<Callout kind="tip">
+  Bookmark your space dashboard for quick access. Customize your sidebar in settings for faster navigation.
+</Callout>

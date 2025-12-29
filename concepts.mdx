@@ -1,0 +1,134 @@
+---
+title: Key Concepts in Петр Дудников
+description: Understand the foundational elements of the platform, including spaces, pages, and workflows for efficient documentation handling.
+---
+
+## Overview
+
+Петр Дудников organizes your documentation around core concepts like spaces, pages, workflows, and permissions. You create spaces to group related projects, build pages as modular content blocks, manage workflows for collaboration, and set permissions to control access. These elements work together to streamline your documentation process.
+
+<Columns cols={2}>
+  <Card title="Spaces" icon="database" href="#documentation-spaces">
+    Group your docs by project or team.
+  </Card>
+  <Card title="Pages" icon="file-text" href="#page-structures">
+    Build hierarchical content structures.
+  </Card>
+  <Card title="Workflows" icon="git-branch" href="#workflows">
+    Automate content creation and review.
+  </Card>
+  <Card title="Permissions" icon="shield" href="#permissions">
+    Secure your documentation.
+  </Card>
+</Columns>
+
+## Documentation Spaces
+
+Spaces act as top-level containers in Петр Дудников. You use them to organize documentation for different projects, teams, or clients. Each space holds pages, workflows, and settings independently.
+
+<Callout kind="info">
+  Create your first space via the dashboard at `https://dashboard.example.com/spaces/new`.
+</Callout>
+
+Spaces support versioning and export options, ensuring you maintain complete control over your documentation ecosystem.
+
+## Page Structures and Relationships
+
+Pages form the building blocks of your documentation. You nest pages hierarchically to create intuitive navigation. Relationships between pages use links and embeds for seamless connectivity.
+
+```mermaid
+graph TD
+    A[Space] --> B[Root Page]
+    B --> C[Subpage 1]
+    B --> D[Subpage 2]
+    C --> E[Child Page]
+    D --> F[Linked Page]
+```
+
+This structure lets you reference content across pages without duplication.
+
+<Expandable title="Advanced Page Linking" default-open="false">
+
+You link pages using relative paths like `/concepts/page-structures` or embed via `{embed:page-id}` syntax.
+
+</Expandable>
+
+## Workflows for Content Management
+
+Workflows guide your team through content lifecycle stages: draft, review, publish. You configure workflows per space to enforce consistency.
+
+<Tabs>
+  <Tab title="Create Workflow" icon="plus">
+    <Steps>
+      <Step title="Define Stages" icon="git-branch">
+        Set up draft, review, and publish stages.
+      </Step>
+      <Step title="Assign Roles">
+        Map roles to each stage for approvals.
+      </Step>
+      <Step title="Activate">
+        Enable the workflow on your space.
+      </Step>
+    </Steps>
+  </Tab>
+  <Tab title="API Integration" icon="code">
+    <CodeGroup tabs="JavaScript,Python">
+      ````javascript
+      const response = await fetch('https://api.example.com/v1/workflows', {
+        method: 'POST',
+        headers: { 'Authorization': `Bearer ${YOUR_TOKEN}` },
+        body: JSON.stringify({
+          name: 'Review Workflow',
+          stages: ['draft', 'review', 'publish']
+        })
+      });
+      ````
+      ````python
+      import requests
+      response = requests.post(
+        'https://api.example.com/v1/workflows',
+        headers={'Authorization': f'Bearer {YOUR_TOKEN}'},
+        json={
+          'name': 'Review Workflow',
+          'stages': ['draft', 'review', 'publish']
+        }
+      )
+      ````
+    </CodeGroup>
+  </Tab>
+</Tabs>
+
+## Permissions and Access Levels
+
+Permissions control who views, edits, or manages content. You assign roles like Viewer, Editor, Admin at space or page levels.
+
+| Role     | View | Edit | Manage Workflows | Delete |
+|----------|------|------|------------------|--------|
+| Viewer   | ✅   | ❌   | ❌               | ❌     |
+| Editor   | ✅   | ✅   | ❌               | ❌     |
+| Admin    | ✅   | ✅   | ✅               | ✅     |
+
+<Callout kind="tip">
+  Use granular permissions to collaborate securely. Start with Editor for contributors.
+</Callout>
+
+<ParamField path="role" param-type="string" required="true">
+  Assigns user role: `viewer`, `editor`, or `admin`.
+</ParamField>
+
+<ParamField header="Authorization" param-type="string" required="true">
+  Bearer token for authenticated requests.
+</ParamField>
+
+## Best Practices
+
+Combine spaces for isolation, nest pages logically, automate workflows with API, and audit permissions regularly. This approach scales your documentation as projects grow.
+
+<Columns cols={2}>
+  <Card title="Quickstart" icon="rocket" href="/quickstart">
+    Set up your first space.
+  </Card>
+  <Card title="Authentication" icon="lock" href="/authentication">
+    Secure API access.
+  </Card>
+</Columns>

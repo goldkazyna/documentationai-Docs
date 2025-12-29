@@ -1,0 +1,129 @@
+---
+title: Changelog
+description: Track the latest updates, improvements, and bug fixes in Петр Дудников to stay informed about new features and changes.
+---
+
+## Recent Updates
+
+<Callout kind="info">
+Subscribe to our RSS feed or join the Discord community to get notified about new releases automatically.
+</Callout>
+
+<Update label="2024-10-15" description="v1.2.0" tags={["feature", "bugfix"]}>
+
+## New Features
+
+- Added real-time collaboration for shared documents, allowing multiple users to edit simultaneously.
+- Introduced advanced search with filters for tags, dates, and content types.
+- New export options including PDF and Markdown bundles for entire documentation spaces.
+
+## Bug Fixes
+
+- Fixed rendering issues with nested lists in MDX components.
+- Resolved authentication token refresh problems during long sessions.
+- Corrected table alignment in mobile views.
+
+## Improvements
+
+- Optimized page load times by 40% through better asset caching.
+- Enhanced accessibility with improved ARIA labels on interactive components.
+
+</Update>
+
+<Update label="2024-09-20" description="v1.1.0" tags={["feature", "improvement"]}>
+
+## New Features
+
+- Integrated version history for pages, with diff views and rollback capabilities.
+- Added custom themes support, letting you define brand colors like `#3B82F6`.
+- Support for embedding interactive diagrams using Mermaid syntax in code blocks.
+
+## Improvements
+
+- Upgraded editor with auto-save and conflict resolution.
+- Better sidebar navigation with collapsible sections.
+
+</Update>
+
+<Update label="2024-08-10" description="v1.0.0" tags={["feature", "breaking"]}>
+
+## New Features
+
+- Core documentation platform with MDX support and component library.
+- Full-text search across all projects.
+- User management with role-based access control.
+
+## Breaking Changes
+
+- Updated API endpoints from `/v0/` to `/v1/` prefix. Update your integrations accordingly.
+
+</Update>
+
+## Upgrade Instructions
+
+Follow these steps to update your Петр Дудников instance to the latest version.
+
+<Steps>
+  <Step title="Check Current Version" icon="package">
+
+Use the CLI to verify your installed version:
+
+<CodeGroup tabs="CLI,Docker">
+  ```bash
+npm version @petr-dudnikov/docs
+  ```
+  ```bash
+docker inspect petr-dudnikov/docs | grep "Version"
+  ```
+</CodeGroup>
+
+  </Step>
+  <Step title="Backup Data" icon="database">
+    
+Export your documentation spaces:
+
+```bash
+petr-dudnikov export --space all --output backup.tar.gz
+```
+
+  </Step>
+  <Step title="Update Package" icon="download">
+
+<CodeGroup tabs="npm,yarn">
+  ```bash
+npm install @petr-dudnikov/docs@latest
+  ```
+  ```bash
+yarn add @petr-dudnikov/docs@latest
+  ```
+</CodeGroup>
+
+  </Step>
+  <Step title="Restart Service" icon="refresh-cw">
+    
+Restart your application server and verify the new version.
+
+```bash
+pm2 restart petr-dudnikov || docker-compose up -d
+```
+
+  </Step>
+</Steps>
+
+## Upcoming Features
+
+<Columns cols={3}>
+  <Card title="AI Assistant" icon="bot" href="#">
+    Automated content generation and suggestions coming soon.
+  </Card>
+  <Card title="Advanced Analytics" icon="bar-chart-3" href="#">
+    Track document views, edits, and user engagement.
+  </Card>
+  <Card title="Plugin System" icon="puzzle" href="#">
+    Extend functionality with community plugins.
+  </Card>
+</Columns>
+
+<Callout kind="tip">
+Check the [GitHub repository](https://github.com/petr-dudnikov/docs) for the full roadmap and contribute feedback.
+</Callout>
